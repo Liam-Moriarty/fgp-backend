@@ -1,4 +1,3 @@
-import bcrypt from "bcryptjs";
 import HttpError from "../../utils/app.error.js";
 import { Admin } from "../../models/admin-controller/admin.model.js";
 import { Announcement } from "../../models/announcement-model/announcement.model.js";

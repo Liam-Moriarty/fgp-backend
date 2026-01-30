@@ -1,8 +1,10 @@
 import express from "express";
-import { loginAdmin } from "../controller/authentication/auth.controller.js";
+import {
+  createAdmin,
+  loginAdmin,
+} from "../controller/authentication/auth.controller.js";
 import { loginValidator } from "../validations/auth.validation.js";
 import { validateRequest } from "../middlewares/validates.request.js";
-import { createAdmin } from "../controller/admin-controllers.js/admin.controller.js";
 import { createAdminValidator } from "../validations/admin.validation.js";
 import upload from "../middlewares/upload.js";
 
@@ -15,7 +17,7 @@ router.post(
   upload.single("profileUrl"),
   createAdminValidator,
   validateRequest,
-  createAdmin
+  createAdmin,
 );
 
 export default router;
