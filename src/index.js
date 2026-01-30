@@ -15,6 +15,7 @@ import authenticationRoutes from "./routes/login.signup.routes.js";
 import serviceRoutes from "./routes/services.routes.js";
 
 import { authenticate } from "./middlewares/auth.middleware.js";
+import errorHandler from "./middlewares/error.handlers.js";
 
 // middlewares and configurations
 dotenv.config();
@@ -59,13 +60,6 @@ const limiter = ratelimit({
 app.use(limiter);
 
 // global error handler
-app.use((err, req, res) => {
-  err.message = undefined;
-  const status = err.statusCode || 500;
-  res.status(status).json({
-    success: false,
-    message: err.message,
-  });
-});
+app.use(errorHandler);
 
 export default app;

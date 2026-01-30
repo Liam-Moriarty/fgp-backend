@@ -1,9 +1,11 @@
-import app from "../index.js";
-
-app.use((err, req, res, next) => {
+const errorHandler = (err, req, res, next) => {
   const status = err.statusCode || 500;
+  const message = err.message || "Server Error";
+
   res.status(status).json({
     success: false,
-    message: err.message,
+    message,
   });
-});
+};
+
+export default errorHandler;

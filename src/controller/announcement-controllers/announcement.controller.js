@@ -25,7 +25,7 @@ export const createAnnouncement = async (req, res, next) => {
       category_name = [category_name];
     }
 
-    const transaction = await sequelize.transaction();
+    transaction = await sequelize.transaction();
 
     const announcement = await Announcement.create(
       {
@@ -37,7 +37,7 @@ export const createAnnouncement = async (req, res, next) => {
         featuredImg,
         contentImg,
       },
-      { transaction }
+      { transaction },
     );
 
     // find or create category
@@ -50,7 +50,7 @@ export const createAnnouncement = async (req, res, next) => {
         });
 
         return category_name;
-      })
+      }),
     );
 
     // attach category
@@ -83,7 +83,7 @@ export const createAnnouncement = async (req, res, next) => {
     });
   } catch (error) {
     if (transaction) await transaction.rollback();
-    return next(new HttpError("Server Error", 500));
+    return next(new HttpError(error.message || "Server Error", 500));
   }
 };
 
@@ -108,7 +108,8 @@ export const deleteAnnouncement = async (req, res, next) => {
       data: announcement,
     });
   } catch (error) {
-    return next(new HttpError("Server Error", 500));
+    console.error(error);
+    return next(new HttpError(error.message || "Server Error", 500));
   }
 };
 
